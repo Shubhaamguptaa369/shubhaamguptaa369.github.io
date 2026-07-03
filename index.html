@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shubham Gupta — Full Stack Developer</title>
+<meta name="description" content="Full Stack Developer building AI-integrated web applications. React, Node.js, OpenAI GPT-4 API.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0F1420;
+    --surface: #161D2E;
+    --surface-2: #1D2540;
+    --border: #2A3350;
+    --text: #E8EAF0;
+    --text-muted: #8891A8;
+    --amber: #F5A623;
+    --green: #4ADE80;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(var(--border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--border) 1px, transparent 1px);
+    background-size: 48px 48px;
+    opacity: 0.06;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap { max-width: 900px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+  a { color: var(--amber); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+
+  /* ---------- NAV ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 10;
+    background: rgba(15,20,32,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; }
+  .nav-logo { font-family: var(--font-mono); font-size: 14px; color: var(--text-muted); }
+  .nav-logo strong { color: var(--green); }
+  .nav-links { display: flex; gap: 24px; font-family: var(--font-mono); font-size: 13px; }
+  .nav-links a { color: var(--text-muted); }
+  .nav-links a:hover { color: var(--amber); text-decoration: none; }
+
+  /* ---------- HERO ---------- */
+  .hero { padding: 96px 0 64px; }
+  .terminal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+  }
+  .terminal-bar {
+    display: flex; align-items: center; gap: 8px;
+    padding: 12px 16px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+  }
+  .dot { width: 10px; height: 10px; border-radius: 50%; }
+  .dot.red { background: #FF5F57; }
+  .dot.yellow { background: #FEBC2E; }
+  .dot.green { background: #28C840; }
+  .terminal-title { margin-left: 8px; font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); }
+  .terminal-body { padding: 28px 28px 32px; font-family: var(--font-mono); }
+  .prompt-line { color: var(--text-muted); font-size: 14px; margin-bottom: 4px; }
+  .prompt-line .prompt-symbol { color: var(--green); }
+  .whoami-output h1 {
+    font-family: var(--font-display);
+    font-size: clamp(32px, 5vw, 52px);
+    font-weight: 700;
+    margin: 8px 0 4px;
+    letter-spacing: -0.02em;
+  }
+  .role-line {
+    font-size: 16px; color: var(--amber); font-weight: 500;
+    margin-bottom: 20px;
+  }
+  .bio-line { color: var(--text); font-size: 15px; max-width: 60ch; font-family: var(--font-body); margin-bottom: 24px; }
+  .cursor {
+    display: inline-block; width: 9px; height: 18px;
+    background: var(--green); margin-left: 4px;
+    animation: blink 1.1s step-end infinite; vertical-align: text-bottom;
+  }
+  @keyframes blink { 50% { opacity: 0; } }
+
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+  .btn {
+    font-family: var(--font-mono); font-size: 13px;
+    padding: 10px 18px; border-radius: 6px;
+    border: 1px solid var(--border);
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .btn:hover { text-decoration: none; transform: translateY(-1px); }
+  .btn-primary { background: var(--amber); color: #14181F; border-color: var(--amber); font-weight: 600; }
+  .btn-primary:hover { background: #ffb748; }
+  .btn-ghost { color: var(--text); }
+  .btn-ghost:hover { border-color: var(--amber); color: var(--amber); }
+
+  /* ---------- METRICS ---------- */
+  .metrics {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px;
+    background: var(--border); border: 1px solid var(--border);
+    border-radius: 10px; overflow: hidden; margin-top: 20px;
+  }
+  .metric { background: var(--surface); padding: 20px 16px; text-align: center; }
+  .metric-value { font-family: var(--font-mono); font-size: 26px; font-weight: 600; color: var(--green); }
+  .metric-label { font-size: 11px; color: var(--text-muted); margin-top: 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+  @media (max-width: 640px) {
+    .metrics { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ---------- SECTION HEADERS ---------- */
+  section { padding: 64px 0; border-top: 1px solid var(--border); }
+  .section-eyebrow {
+    font-family: var(--font-mono); font-size: 12px; color: var(--green);
+    text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 8px;
+  }
+  .section-title { font-family: var(--font-display); font-size: 28px; font-weight: 600; margin-bottom: 32px; }
+
+  /* ---------- PROJECTS ---------- */
+  .project-card {
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 24px; margin-bottom: 16px;
+    transition: border-color 0.15s ease;
+  }
+  .project-card:hover { border-color: var(--amber); }
+  .project-head { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .project-name { font-family: var(--font-display); font-size: 19px; font-weight: 600; }
+  .status-pill {
+    font-family: var(--font-mono); font-size: 11px; color: var(--green);
+    display: inline-flex; align-items: center; gap: 6px;
+    background: rgba(74,222,128,0.1); padding: 4px 10px; border-radius: 20px;
+  }
+  .status-pill .status-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.4; } }
+  .project-desc { color: var(--text-muted); font-size: 14px; margin-bottom: 14px; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px; }
+  .tag {
+    font-family: var(--font-mono); font-size: 11px; color: var(--text-muted);
+    border: 1px solid var(--border); padding: 3px 9px; border-radius: 4px;
+  }
+  .project-metric {
+    font-family: var(--font-mono); font-size: 13px; color: var(--amber);
+    margin-bottom: 12px;
+  }
+  .project-link { font-family: var(--font-mono); font-size: 13px; }
+
+  /* ---------- SKILLS ---------- */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; }
+  .skill-group-label {
+    font-family: var(--font-mono); font-size: 12px; color: var(--amber);
+    text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 10px;
+  }
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+
+  /* ---------- EXPERIENCE ---------- */
+  .exp-item { display: grid; grid-template-columns: 90px 1fr; gap: 20px; margin-bottom: 28px; }
+  .exp-date { font-family: var(--font-mono); font-size: 12px; color: var(--text-muted); padding-top: 3px; }
+  .exp-role { font-family: var(--font-display); font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+  .exp-org { font-size: 13px; color: var(--text-muted); margin-bottom: 10px; }
+  .exp-bullets { font-size: 14px; color: var(--text); padding-left: 18px; }
+  .exp-bullets li { margin-bottom: 6px; color: var(--text-muted); }
+
+  @media (max-width: 560px) {
+    .exp-item { grid-template-columns: 1fr; gap: 4px; }
+  }
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer { padding: 56px 0 64px; text-align: center; }
+  .footer-terminal {
+    font-family: var(--font-mono); font-size: 14px; color: var(--text-muted);
+    margin-bottom: 24px;
+  }
+  .contact-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 14px; }
+  .footer-note { margin-top: 40px; font-size: 12px; color: var(--text-muted); font-family: var(--font-mono); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-logo">shubham<strong>@</strong>portfolio</div>
+    <div class="nav-links">
+      <a href="#projects">projects</a>
+      <a href="#skills">skills</a>
+      <a href="#experience">experience</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="terminal">
+      <div class="terminal-bar">
+        <div class="dot red"></div>
+        <div class="dot yellow"></div>
+        <div class="dot green"></div>
+        <div class="terminal-title">shubham@dev-studio: ~</div>
+      </div>
+      <div class="terminal-body">
+        <div class="prompt-line"><span class="prompt-symbol">➜</span> whoami</div>
+        <div class="whoami-output">
+          <h1>Shubham Gupta</h1>
+          <div class="role-line">Full Stack Developer — AI-Integrated Web Applications</div>
+          <div class="bio-line">
+            I build production-grade SaaS from architecture to deployment: React/Next.js front ends, Node.js APIs, and OpenAI GPT-4 integrations that actually ship. Four self-directed products, zero hand-holding required.<span class="cursor"></span>
+          </div>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:shubbhaamguptaa.dev@gmail.com">Get in touch</a>
+          <a class="btn btn-ghost" href="https://github.com/shubhaamguptaa369" target="_blank" rel="noopener">GitHub ↗</a>
+          <a class="btn btn-ghost" href="https://linkedin.com/in/shubhaam-guptaa" target="_blank" rel="noopener">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="metrics">
+      <div class="metric">
+        <div class="metric-value">4</div>
+        <div class="metric-label">Products Shipped</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">85%</div>
+        <div class="metric-label">AI Review Accuracy</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">55%</div>
+        <div class="metric-label">API Latency Cut</div>
+      </div>
+      <div class="metric">
+        <div class="metric-value">100%</div>
+        <div class="metric-label">Webhook Delivery</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-eyebrow">// 04 services running</div>
+    <h2 class="section-title">Projects</h2>
+
+    <div class="project-card">
+      <div class="project-head">
+        <div class="project-name">AI Code Review Tool</div>
+        <div class="status-pill"><span class="status-dot"></span>live</div>
+      </div>
+      <div class="project-desc">GPT-4-powered code review with language-specific prompt design across 5 languages — structured, parseable feedback, not generic linting.</div>
+      <div class="project-stack">
+        <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">OpenAI GPT-4</span><span class="tag">Docker</span>
+      </div>
+      <div class="project-metric">→ 85% flagging accuracy · sub-200ms response time under load</div>
+      <div class="project-link"><a href="https://shubhaamguptaa369.github.io/ai-code-review" target="_blank" rel="noopener">shubhaamguptaa369.github.io/ai-code-review ↗</a></div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-head">
+        <div class="project-name">Team Metrics SaaS</div>
+        <div class="status-pill"><span class="status-dot"></span>live</div>
+      </div>
+      <div class="project-desc">Multi-tenant B2B analytics dashboard with role-based access, per-tenant data isolation, and a Redis caching layer that actually moves the needle.</div>
+      <div class="project-stack">
+        <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">PostgreSQL</span><span class="tag">Redis</span><span class="tag">Chart.js</span>
+      </div>
+      <div class="project-metric">→ API response time 800ms → 360ms under 1,000 concurrent requests (JMeter)</div>
+      <div class="project-link"><a href="https://shubhaamguptaa369.github.io/team-metric" target="_blank" rel="noopener">shubhaamguptaa369.github.io/team-metric ↗</a></div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-head">
+        <div class="project-name">Scribe AI — Documentation Generator</div>
+        <div class="status-pill"><span class="status-dot"></span>live</div>
+      </div>
+      <div class="project-desc">Speech-to-text + NLP pipeline that turns meeting audio into structured documentation, with tiered Stripe billing.</div>
+      <div class="project-stack">
+        <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">OpenAI API</span><span class="tag">MongoDB</span>
+      </div>
+      <div class="project-metric">→ Free / Pro subscription tiers via Stripe</div>
+      <div class="project-link"><a href="https://shubhaamguptaa369.github.io/scribe-ai" target="_blank" rel="noopener">shubhaamguptaa369.github.io/scribe-ai ↗</a></div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-head">
+        <div class="project-name">E-Commerce Platform with Stripe Payments</div>
+        <div class="status-pill"><span class="status-dot"></span>live</div>
+      </div>
+      <div class="project-desc">Full payment lifecycle — cart, JWT auth, checkout, refunds, webhook-driven order confirmation — deployed on AWS.</div>
+      <div class="project-stack">
+        <span class="tag">React</span><span class="tag">Node.js</span><span class="tag">MongoDB</span><span class="tag">Stripe</span><span class="tag">AWS</span><span class="tag">Docker</span>
+      </div>
+      <div class="project-metric">→ 500+ sandbox transactions, 100% webhook delivery · +40% Lighthouse score</div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="section-eyebrow">// stack</div>
+    <h2 class="section-title">Skills</h2>
+    <div class="skills-grid">
+      <div>
+        <div class="skill-group-label">Frontend</div>
+        <div class="skill-tags">
+          <span class="tag">React.js</span><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Tailwind CSS</span><span class="tag">Redux Toolkit</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">Backend</div>
+        <div class="skill-tags">
+          <span class="tag">Node.js</span><span class="tag">Express.js</span><span class="tag">REST</span><span class="tag">GraphQL</span><span class="tag">JWT</span><span class="tag">WebSockets</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">Data</div>
+        <div class="skill-tags">
+          <span class="tag">PostgreSQL</span><span class="tag">MongoDB</span><span class="tag">MySQL</span><span class="tag">Redis</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">AI / Integrations</div>
+        <div class="skill-tags">
+          <span class="tag">OpenAI GPT-4</span><span class="tag">Prompt Engineering</span><span class="tag">NLP</span><span class="tag">Stripe API</span><span class="tag">Webhooks</span>
+        </div>
+      </div>
+      <div>
+        <div class="skill-group-label">DevOps</div>
+        <div class="skill-tags">
+          <span class="tag">Docker</span><span class="tag">GitHub Actions</span><span class="tag">CI/CD</span><span class="tag">AWS S3</span><span class="tag">Vercel</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="section-eyebrow">// log</div>
+    <h2 class="section-title">Experience</h2>
+
+    <div class="exp-item">
+      <div class="exp-date">2023 —<br>Present</div>
+      <div>
+        <div class="exp-role">Independent Full Stack Developer</div>
+        <div class="exp-org">Self-Directed Projects</div>
+        <ul class="exp-bullets">
+          <li>Designed, built, and deployed four full-stack applications end-to-end — architecture through containerized deployment.</li>
+          <li>Integrated OpenAI's GPT-4 API and Stripe payments into production-style systems with real reliability testing.</li>
+          <li>Applied product-team discipline solo: version control, API contracts, benchmarking, documented code.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">2019 —<br>2023</div>
+      <div>
+        <div class="exp-role">DipHE, Software Engineering — UK Level 5</div>
+        <div class="exp-org">De Montfort University, Leicester, UK</div>
+        <ul class="exp-bullets">
+          <li>REST APIs, Database Systems, Web Development, Agile Development, Cloud Computing, Cybersecurity Fundamentals.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="section-eyebrow" style="justify-content:center; display:flex;">// connect</div>
+    <div class="footer-terminal">➜ echo "let's build something" | mail shubham</div>
+    <div class="contact-links">
+      <a href="mailto:shubbhaamguptaa.dev@gmail.com">shubbhaamguptaa.dev@gmail.com</a>
+      <a href="tel:+917984192735">+91 7984192735</a>
+      <a href="https://linkedin.com/in/shubhaam-guptaa" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/shubhaamguptaa369" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <div class="footer-note">Ahmedabad, India · Remote / Open to Relocation (UK · Netherlands)</div>
+  </footer>
+
+</div>
+
+</body>
+</html>
